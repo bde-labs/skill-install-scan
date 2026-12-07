@@ -23,7 +23,7 @@ class PatternTests(unittest.TestCase):
         code = ("from skill_install_scan.patterns import find_findings\n"
                 "for fragment in ('curl x ', 'sudo apt x ', 'pip install x ', 'npm install x '):\n"
                 "    assert not find_findings('x', fragment * 20000, 'skill-md')\n")
-        subprocess.run([sys.executable, '-c', code], check=True, timeout=5)
+        subprocess.run([sys.executable, '-B', '-c', code], check=True, timeout=5)
 
     def check_pattern(self, line: str, pattern: str, expected: bool) -> None:
         self.assertEqual(pattern in [f.pattern for f in find_findings('x', line, 'skill-md')], expected)
